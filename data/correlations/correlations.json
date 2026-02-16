@@ -1,0 +1,322 @@
+{
+  "correlations": [
+    {
+      "id": "corr_001",
+      "source_entity": "ingersoll_lockwood",
+      "target_entity": "donald_trump",
+      "correlation_type": "name_parallel",
+      "strength": "verified",
+      "probability": 0.001,
+      "description": "Lockwood's 1893 novel features protagonist 'Baron Trump' (son of Wilhelm von Troomp); real Donald Trump used pseudonym 'John Baron' in 1980s",
+      "evidence": [
+        {
+          "type": "literary",
+          "description": "Baron Trump's Marvelous Underground Journey (1893) - protagonist named Baron Trump",
+          "source": "Library of Congress"
+        },
+        {
+          "type": "biographical",
+          "description": "Donald Trump used 'John Baron' pseudonym in 1980s media interactions",
+          "source": "News archives, Trump biographies"
+        }
+      ],
+      "mechanism": "hyperstition",
+      "sources": [
+        "Library of Congress",
+        "News archives"
+      ],
+      "notes": "Probability of coincidence extremely low given specificity"
+    },
+    {
+      "id": "corr_002",
+      "source_entity": "ingersoll_lockwood",
+      "target_entity": "donald_trump",
+      "correlation_type": "name_parallel",
+      "strength": "verified",
+      "probability": 0.01,
+      "description": "Lockwood's novel features 'Castle Trump'; real Donald Trump's son named 'Barron'",
+      "evidence": [
+        {
+          "type": "literary",
+          "description": "Baron Trump lives in Castle Trump in Lockwood's novel",
+          "source": "Library of Congress"
+        },
+        {
+          "type": "biographical",
+          "description": "Donald Trump's youngest son named Barron Trump",
+          "source": "Public records"
+        }
+      ],
+      "mechanism": "hyperstition",
+      "sources": [
+        "Library of Congress",
+        "Public records"
+      ]
+    },
+    {
+      "id": "corr_003",
+      "source_entity": "ingersoll_lockwood",
+      "target_entity": "donald_trump",
+      "correlation_type": "location_parallel",
+      "strength": "verified",
+      "probability": 0.005,
+      "description": "Lockwood's 1896 novel mentions 'Fifth Avenue Hotel' as target of mob fury; Trump Tower located at 725 Fifth Avenue",
+      "evidence": [
+        {
+          "type": "literary",
+          "description": "The Last President (1896): 'Fifth Avenue Hotel will be the first to feel the fury of the mob'",
+          "source": "Library of Congress"
+        },
+        {
+          "type": "geographical",
+          "description": "Trump Tower located at 725 Fifth Avenue, NYC",
+          "source": "Public records"
+        }
+      ],
+      "mechanism": "hyperstition",
+      "sources": [
+        "Library of Congress",
+        "Public records"
+      ]
+    },
+    {
+      "id": "corr_004",
+      "source_entity": "ingersoll_lockwood",
+      "target_entity": "mike_pence",
+      "correlation_type": "name_parallel",
+      "strength": "verified",
+      "probability": 0.01,
+      "description": "Lockwood's 1896 novel features 'Lafe Pence' as Secretary of Agriculture; Mike Pence served as Vice President under Trump",
+      "evidence": [
+        {
+          "type": "literary",
+          "description": "The Last President (1896): President appoints 'Lafe Pence' as Secretary of Agriculture",
+          "source": "Library of Congress"
+        },
+        {
+          "type": "historical",
+          "description": "Lafe Pence was real Populist Party politician from Colorado in 1890s",
+          "source": "Historical records"
+        },
+        {
+          "type": "biographical",
+          "description": "Mike Pence served as Vice President 2017-2021",
+          "source": "Public records"
+        }
+      ],
+      "mechanism": "hyperstition",
+      "sources": [
+        "Library of Congress",
+        "Historical records",
+        "Public records"
+      ]
+    },
+    {
+      "id": "corr_005",
+      "source_entity": "ingersoll_lockwood",
+      "target_entity": "donald_trump",
+      "correlation_type": "narrative_parallel",
+      "strength": "verified",
+      "probability": 0.001,
+      "description": "Lockwood's novel describes populist outsider election, riots, Capitol destruction; mirrors 2016-2021 Trump presidency and January 6",
+      "evidence": [
+        {
+          "type": "literary",
+          "description": "The Last President (1896): Wealthy populist outsider elected; massive riots; Capitol dome shattered",
+          "source": "Library of Congress"
+        },
+        {
+          "type": "historical",
+          "description": "2016: Trump elected as anti-establishment populist; 2020: Continued populism; 2021: Capitol attacked",
+          "source": "News archives"
+        }
+      ],
+      "mechanism": "hyperstition",
+      "sources": [
+        "Library of Congress",
+        "News archives"
+      ]
+    },
+    {
+      "id": "corr_006",
+      "source_entity": "nikola_tesla",
+      "target_entity": "john_g_trump",
+      "correlation_type": "institutional_connection",
+      "strength": "verified",
+      "probability": 1.0,
+      "description": "John G. Trump reviewed Tesla's papers for U.S. Government in 1943",
+      "evidence": [
+        {
+          "type": "documentary",
+          "description": "Declassified FBI memo: John G. Trump reviewed Tesla's papers",
+          "source": "Declassified FBI files"
+        }
+      ],
+      "mechanism": "long_game_architecture",
+      "sources": [
+        "Declassified FBI files"
+      ]
+    },
+    {
+      "id": "corr_007",
+      "source_entity": "nikola_tesla",
+      "target_entity": "donald_trump",
+      "correlation_type": "technological_connection",
+      "strength": "speculative",
+      "probability": 0.3,
+      "description": "Tesla's papers potentially passed to Trump family via John G. Trump; Trump established Space Force in 2019",
+      "evidence": [
+        {
+          "type": "institutional",
+          "description": "John G. Trump was uncle of Donald Trump and reviewed Tesla papers",
+          "source": "Family records, FBI files"
+        },
+        {
+          "type": "political",
+          "description": "Trump established Space Force in 2019 as new military branch",
+          "source": "Government records"
+        }
+      ],
+      "mechanism": "long_game_architecture",
+      "sources": [
+        "Family records",
+        "FBI files",
+        "Government records"
+      ],
+      "notes": "Speculative connection based on family relationship and institutional positioning"
+    },
+    {
+      "id": "corr_008",
+      "source_entity": "ingersoll_lockwood",
+      "target_entity": "ingersoll_lockwood_inc",
+      "correlation_type": "institutional_connection",
+      "strength": "verified",
+      "probability": 1.0,
+      "description": "Modern company uses exact name of 19th-century author; located near White House; references '45-47' and 'looking glass'",
+      "evidence": [
+        {
+          "type": "corporate",
+          "description": "Ingersoll Lockwood Inc. registered in U.S.; location 1717 Pennsylvania Ave NW",
+          "source": "Corporate records"
+        },
+        {
+          "type": "branding",
+          "description": "Website references '45-47', 'looking glass', Space Force, quantum encryption",
+          "source": "Website"
+        }
+      ],
+      "mechanism": "long_game_architecture",
+      "sources": [
+        "Corporate records",
+        "Website"
+      ]
+    },
+    {
+      "id": "corr_009",
+      "source_entity": "wef",
+      "target_entity": "blackrock",
+      "correlation_type": "institutional_connection",
+      "strength": "reasonable",
+      "probability": 0.8,
+      "description": "WEF and BlackRock coordinate on 'Great Reset' and ESG initiatives",
+      "evidence": [
+        {
+          "type": "institutional",
+          "description": "WEF promotes 'Great Reset'; BlackRock implements ESG standards",
+          "source": "WEF publications, BlackRock filings"
+        }
+      ],
+      "mechanism": "long_game_architecture",
+      "sources": [
+        "WEF publications",
+        "BlackRock filings"
+      ]
+    },
+    {
+      "id": "corr_010",
+      "source_entity": "john_g_trump",
+      "target_entity": "office_alien_property_custodian",
+      "correlation_type": "institutional_connection",
+      "strength": "verified",
+      "probability": 1.0,
+      "description": "John G. Trump worked under Office of Alien Property Custodian to review Tesla's papers",
+      "evidence": [
+        {
+          "type": "documentary",
+          "description": "Government records show Trump worked under Office of Alien Property Custodian",
+          "source": "Government archives"
+        }
+      ],
+      "mechanism": "long_game_architecture",
+      "sources": [
+        "Government archives"
+      ],
+      "notes": "Creates government-academia connection for Tesla paper review"
+    },
+    {
+      "id": "corr_011",
+      "source_entity": "ingersoll_lockwood_inc",
+      "target_entity": "xsoccorp",
+      "correlation_type": "organizational_connection",
+      "strength": "verified",
+      "probability": 1.0,
+      "description": "XSOC CORP is associated with Ingersoll Lockwood Inc. as a related entity",
+      "evidence": [
+        {
+          "type": "corporate",
+          "description": "Richard Blech is founder & CEO of XSOC CORP, an Ingersoll Lockwood Company",
+          "source": "Corporate records"
+        }
+      ],
+      "mechanism": "long_game_architecture",
+      "sources": [
+        "Corporate records"
+      ],
+      "notes": "Shows organizational network around Ingersoll Lockwood Inc."
+    },
+    {
+      "id": "corr_012",
+      "source_entity": "us_space_force",
+      "target_entity": "nikola_tesla",
+      "correlation_type": "theoretical_connection",
+      "strength": "speculative",
+      "probability": 0.4,
+      "description": "Space Force may be developing Tesla-derived technology based on frequency and resonance principles",
+      "evidence": [
+        {
+          "type": "speculative",
+          "description": "Space Force mission aligns with Tesla's work on wireless transmission and frequency",
+          "source": "Government records, Tesla research"
+        }
+      ],
+      "mechanism": "long_game_architecture",
+      "sources": [
+        "Government records",
+        "Tesla research"
+      ],
+      "notes": "Speculative connection based on theoretical applications of Tesla's work"
+    },
+    {
+      "id": "corr_013",
+      "source_entity": "nikola_tesla",
+      "target_entity": "frequency_control",
+      "correlation_type": "theoretical_connection",
+      "strength": "speculative",
+      "probability": 0.5,
+      "description": "Tesla's work on frequency and resonance may underpin modern frequency control mechanisms",
+      "evidence": [
+        {
+          "type": "technical",
+          "description": "Tesla's research into 3-6-9 frequency patterns and Earth's resonant frequency",
+          "source": "Tesla papers, biographical records"
+        }
+      ],
+      "mechanism": "long_game_architecture",
+      "sources": [
+        "Tesla papers",
+        "Biographical records"
+      ],
+      "notes": "Connection between Tesla's frequency work and modern control theories"
+    }
+  ]
+}

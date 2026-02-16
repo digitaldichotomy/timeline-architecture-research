@@ -1,0 +1,413 @@
+{
+  "entities": [
+    {
+      "id": "ingersoll_lockwood",
+      "name": "Ingersoll Lockwood",
+      "type": "person",
+      "category": "Author/Lawyer",
+      "description": "19th-century lawyer and author who wrote Baron Trump and The Last President",
+      "dates": {
+        "birth": "1850-01-01",
+        "death": "1918-01-01"
+      },
+      "attributes": {
+        "profession": [
+          "lawyer",
+          "author"
+        ],
+        "location": "New York City",
+        "era": "Late 19th century",
+        "notable_works": [
+          "Baron Trump's Marvelous Underground Journey (1893)",
+          "The Travels and Adventures of Little Baron Trump and His Wonderful Dog Bulger",
+          "1900; or, The Last President (1896)"
+        ],
+        "theoretical_impact": [
+          "Temporal anchoring of future events",
+          "Hyperstitional influence on reality",
+          "Foundation for 120+ year pattern alignment"
+        ]
+      },
+      "connections": [
+        {
+          "entity_id": "nikola_tesla",
+          "relationship_type": "contemporary",
+          "strength": "verified",
+          "description": "Lived in same era and location as Tesla"
+        },
+        {
+          "entity_id": "ingersoll_lockwood_inc",
+          "relationship_type": "namesake_connection",
+          "strength": "verified",
+          "description": "Modern company uses exact name of 19th-century author"
+        }
+      ],
+      "sources": [
+        "Library of Congress",
+        "Historical records",
+        "Corporate records (for modern connection)"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "nikola_tesla",
+      "name": "Nikola Tesla",
+      "type": "person",
+      "category": "Inventor/Scientist",
+      "description": "Revolutionary inventor and physicist; discovered principles of wireless energy transmission and frequency resonance",
+      "dates": {
+        "birth": "1856-07-10",
+        "death": "1943-01-07"
+      },
+      "attributes": {
+        "expertise": [
+          "electrical engineering",
+          "wireless transmission",
+          "frequency resonance",
+          "temporal mechanics"
+        ],
+        "obsessions": [
+          "3-6-9 numbers",
+          "Earth's ionosphere",
+          "free energy",
+          "scalar waves",
+          "longitudinal waves"
+        ],
+        "notable_claims": [
+          "Saw past, present, and future in 1895",
+          "Could create artificial earthquakes",
+          "Teleforce (Death Ray)",
+          "Wireless transmission of power",
+          "Earth's resonant frequency"
+        ],
+        "theoretical_legacy": [
+          "Foundation for frequency control mechanisms",
+          "Potential for Aetheric technology",
+          "Scalar wave applications",
+          "Wireless energy transmission"
+        ]
+      },
+      "connections": [
+        {
+          "entity_id": "john_g_trump",
+          "relationship_type": "papers_reviewed_by",
+          "strength": "verified",
+          "description": "John G. Trump reviewed Tesla's papers after his death"
+        },
+        {
+          "entity_id": "us_space_force",
+          "relationship_type": "theoretical_inspiration",
+          "strength": "speculative",
+          "description": "Space Force may be developing Tesla-derived technology"
+        }
+      ],
+      "sources": [
+        "Declassified FBI files",
+        "Tesla biographies",
+        "Historical records",
+        "Government documents (for classification status)"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "john_g_trump",
+      "name": "John G. Trump",
+      "type": "person",
+      "category": "Physicist/Academic",
+      "description": "MIT professor and physicist; reviewed Tesla's papers for U.S. Government in 1943",
+      "dates": {
+        "birth": "1907-08-21",
+        "death": "1985-02-21"
+      },
+      "attributes": {
+        "expertise": [
+          "high-voltage physics",
+          "Van de Graaff generators",
+          "radiation therapy",
+          "radar technology"
+        ],
+        "position": "MIT Professor of Electrical Engineering",
+        "government_service": "National Defense Research Committee (NDRC)",
+        "division": "Division 14, NDRC",
+        "family": "Uncle of Donald Trump",
+        "classification_access": "High-level security clearance for wartime research",
+        "institutional_role": "Bridge between Tesla's research and government"
+      },
+      "connections": [
+        {
+          "entity_id": "donald_trump",
+          "relationship_type": "uncle",
+          "strength": "verified",
+          "description": "Uncle of Donald Trump"
+        },
+        {
+          "entity_id": "nikola_tesla",
+          "relationship_type": "reviewed_papers",
+          "strength": "verified",
+          "description": "Reviewed Tesla's papers in 1943"
+        },
+        {
+          "entity_id": "office_alien_property_custodian",
+          "relationship_type": "government_contractor",
+          "strength": "verified",
+          "description": "Worked under Office of Alien Property Custodian to review Tesla's papers"
+        }
+      ],
+      "sources": [
+        "MIT records",
+        "Declassified FBI files",
+        "Government archives",
+        "Family records"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "donald_trump",
+      "name": "Donald Trump",
+      "type": "person",
+      "category": "Businessman/Politician",
+      "description": "Real estate developer and 45th President of the United States",
+      "dates": {
+        "birth": "1946-06-14",
+        "active_start": "1971-01-01"
+      },
+      "attributes": {
+        "pseudonym": "John Baron (1980s)",
+        "son": "Barron Trump",
+        "primary_residence": "Trump Tower, 725 Fifth Avenue, NYC",
+        "political_platform": "Anti-establishment populism, Federal Reserve criticism",
+        "presidency": "2017-2021, 2025-present"
+      },
+      "connections": [
+        {
+          "entity_id": "john_g_trump",
+          "relationship_type": "nephew",
+          "strength": "verified",
+          "description": "Nephew of John G. Trump"
+        },
+        {
+          "entity_id": "mike_pence",
+          "relationship_type": "vice_president",
+          "strength": "verified",
+          "description": "Mike Pence served as Vice President"
+        }
+      ],
+      "sources": [
+        "Public records",
+        "News archives",
+        "Family records"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "mike_pence",
+      "name": "Mike Pence",
+      "type": "person",
+      "category": "Politician",
+      "description": "Vice President of the United States under Donald Trump (2017-2021)",
+      "dates": {
+        "birth": "1959-06-07",
+        "active_start": "1989-01-01"
+      },
+      "attributes": {
+        "position": "Vice President (2017-2021)",
+        "background": "Governor of Indiana, Congressman",
+        "name_parallel": "Lafe Pence (character in Lockwood's 1896 novel)"
+      },
+      "connections": [
+        {
+          "entity_id": "donald_trump",
+          "relationship_type": "vice_president",
+          "strength": "verified",
+          "description": "Vice President under Trump"
+        }
+      ],
+      "sources": [
+        "Public records",
+        "News archives"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "wef",
+      "name": "World Economic Forum",
+      "type": "organization",
+      "category": "International Organization",
+      "description": "Global organization promoting 'stakeholder capitalism' and the 'Great Reset'",
+      "dates": {
+        "active_start": "1971-01-01"
+      },
+      "attributes": {
+        "founder": "Klaus Schwab",
+        "headquarters": "Geneva, Switzerland",
+        "key_initiatives": [
+          "Great Reset (2020)",
+          "Cyber Polygon (annual)",
+          "Event 201 (2019)"
+        ],
+        "stated_goal": "Reimagine global economy using crisis as opportunity"
+      },
+      "connections": [
+        {
+          "entity_id": "blackrock",
+          "relationship_type": "partner",
+          "strength": "reasonable",
+          "description": "Coordinated initiatives"
+        },
+        {
+          "entity_id": "vanguard",
+          "relationship_type": "partner",
+          "strength": "reasonable",
+          "description": "Coordinated initiatives"
+        }
+      ],
+      "sources": [
+        "WEF official publications",
+        "News archives"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "blackrock",
+      "name": "BlackRock",
+      "type": "organization",
+      "category": "Asset Management",
+      "description": "Largest asset manager in the world; major shareholder in ~90% of S&P 500 companies",
+      "dates": {
+        "active_start": "1988-01-01"
+      },
+      "attributes": {
+        "assets_under_management": "$10+ trillion",
+        "influence": "Largest shareholder in most major corporations",
+        "power": "Can coordinate corporate policy across industries"
+      },
+      "sources": [
+        "SEC filings",
+        "Financial records"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "vanguard",
+      "name": "Vanguard",
+      "type": "organization",
+      "category": "Asset Management",
+      "description": "Second-largest asset manager; major shareholder in ~90% of S&P 500 companies",
+      "dates": {
+        "active_start": "1975-01-01"
+      },
+      "attributes": {
+        "assets_under_management": "$8+ trillion",
+        "influence": "Largest shareholder in most major corporations",
+        "power": "Can coordinate corporate policy across industries"
+      },
+      "sources": [
+        "SEC filings",
+        "Financial records"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "ingersoll_lockwood_inc",
+      "name": "Ingersoll Lockwood Inc.",
+      "type": "organization",
+      "category": "Strategy/Research Firm",
+      "description": "Modern entity using name of 19th-century author; located near White House",
+      "dates": {
+        "active_start": "2010-01-01",
+        "incorporation_date": "2020-02-19"
+      },
+      "attributes": {
+        "location": "1717 Pennsylvania Avenue NW, Washington DC",
+        "description": "Building a brighter future for America",
+        "references": [
+          "Space Force",
+          "Quantum encryption",
+          "XSOCCORP",
+          "45-47",
+          "Looking glass"
+        ],
+        "branding": "Great Awakening themes",
+        "duns_number": "117964216",
+        "phone": "1-202-559-9157",
+        "claims": [
+          "Research and investment in new technologies for US Government",
+          "Works with IQT, SBA, SBIR, DARPA, DHS, NASA, NSA, SPACEFORCE",
+          "Non-partisan group with distinguished careers serving the nation"
+        ],
+        "projects": [
+          "XSOCCORP - Quantum-resilient Encryption",
+          "Space Labs",
+          "Quantum Computing - Quantum Encryption and Cyber Defense",
+          "Secure Communications"
+        ]
+      },
+      "connections": [
+        {
+          "entity_id": "ingersoll_lockwood",
+          "relationship_type": "namesake_connection",
+          "strength": "verified",
+          "description": "Modern company uses exact name of 19th-century author"
+        },
+        {
+          "entity_id": "xsoccorp",
+          "relationship_type": "associated_entity",
+          "strength": "verified",
+          "description": "Richard Blech is founder & CEO of XSOC CORP, an Ingersoll Lockwood Company"
+        }
+      ],
+      "sources": [
+        "Corporate records",
+        "Website",
+        "Business registration documents"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "us_space_force",
+      "name": "U.S. Space Force",
+      "type": "organization",
+      "category": "Military Branch",
+      "description": "Newest branch of U.S. Armed Forces; established by Trump in 2019",
+      "dates": {
+        "active_start": "2019-12-20"
+      },
+      "attributes": {
+        "founder": "Donald Trump",
+        "purpose": "Orbital defense, space operations",
+        "theoretical_role": "Militarization of Tesla technology",
+        "initial_budget": "$40 million (FY2020)",
+        "initial_personnel": "16,000 (transferred from Air Force Space Command)",
+        "mission": "Organize, train, and equip space forces to protect U.S. and allied interests in space",
+        "potential_tesla_connections": [
+          "Advanced propulsion systems",
+          "Wireless energy transmission",
+          "Scalar wave applications",
+          "Frequency-based weapons",
+          "Earth's resonant frequency applications"
+        ],
+        "role_in_framework": "Wild Card institution, counter to Consortium plans"
+      },
+      "connections": [
+        {
+          "entity_id": "donald_trump",
+          "relationship_type": "established_by",
+          "strength": "verified",
+          "description": "Established by President Donald Trump"
+        },
+        {
+          "entity_id": "nikola_tesla",
+          "relationship_type": "theoretical_inspiration",
+          "strength": "speculative",
+          "description": "May be developing Tesla-derived technology"
+        }
+      ],
+      "sources": [
+        "Government records",
+        "Department of Defense documents",
+        "National Defense Authorization Act"
+      ],
+      "verification_status": "verified"
+    }
+  ]
+}

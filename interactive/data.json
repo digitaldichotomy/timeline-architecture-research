@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "title": "Timeline Architecture Research",
+    "version": "1.0",
+    "last_updated": "2026-02-01",
+    "status": "Active Investigation"
+  },
+  "entities": {
+    "ingersoll_lockwood": {
+      "name": "Ingersoll Lockwood",
+      "type": "person",
+      "era": "1850-1918"
+    },
+    "nikola_tesla": {
+      "name": "Nikola Tesla",
+      "type": "person",
+      "era": "1856-1943"
+    },
+    "john_g_trump": {
+      "name": "John G. Trump",
+      "type": "person",
+      "era": "1907-1985"
+    },
+    "donald_trump": {
+      "name": "Donald Trump",
+      "type": "person",
+      "era": "1946-present"
+    },
+    "mike_pence": {
+      "name": "Mike Pence",
+      "type": "person",
+      "era": "1959-present"
+    },
+    "wef": {
+      "name": "World Economic Forum",
+      "type": "organization",
+      "era": "1971-present"
+    },
+    "blackrock": {
+      "name": "BlackRock",
+      "type": "organization",
+      "era": "1988-present"
+    },
+    "vanguard": {
+      "name": "Vanguard",
+      "type": "organization",
+      "era": "1975-present"
+    },
+    "ingersoll_lockwood_inc": {
+      "name": "Ingersoll Lockwood Inc.",
+      "type": "organization",
+      "era": "2010-present"
+    },
+    "us_space_force": {
+      "name": "U.S. Space Force",
+      "type": "organization",
+      "era": "2019-present"
+    }
+  },
+  "key_correlations": [
+    {
+      "source": "ingersoll_lockwood",
+      "target": "donald_trump",
+      "type": "name_parallel",
+      "strength": "verified",
+      "label": "Baron Trump / John Baron"
+    },
+    {
+      "source": "ingersoll_lockwood",
+      "target": "donald_trump",
+      "type": "location_parallel",
+      "strength": "verified",
+      "label": "Fifth Avenue Hotel / Trump Tower"
+    },
+    {
+      "source": "ingersoll_lockwood",
+      "target": "mike_pence",
+      "type": "name_parallel",
+      "strength": "verified",
+      "label": "Lafe Pence / Mike Pence"
+    },
+    {
+      "source": "nikola_tesla",
+      "target": "john_g_trump",
+      "type": "institutional_connection",
+      "strength": "verified",
+      "label": "Papers Review (1943)"
+    },
+    {
+      "source": "john_g_trump",
+      "target": "donald_trump",
+      "type": "family_connection",
+      "strength": "verified",
+      "label": "Uncle-Nephew"
+    },
+    {
+      "source": "wef",
+      "target": "blackrock",
+      "type": "institutional_connection",
+      "strength": "reasonable",
+      "label": "Great Reset Coordination"
+    }
+  ],
+  "timeline_events": [
+    {
+      "year": 1893,
+      "event": "Baron Trump novel published",
+      "significance": "critical"
+    },
+    {
+      "year": 1896,
+      "event": "The Last President published",
+      "significance": "critical"
+    },
+    {
+      "year": 1943,
+      "event": "Tesla dies; John G. Trump reviews papers",
+      "significance": "critical"
+    },
+    {
+      "year": 1952,
+      "event": "20-trunk discrepancy in Tesla's estate",
+      "significance": "critical"
+    },
+    {
+      "year": 2019,
+      "event": "Event 201 pandemic simulation",
+      "significance": "major"
+    },
+    {
+      "year": 2020,
+      "event": "COVID-19 lockdowns; Great Reset launched",
+      "significance": "critical"
+    },
+    {
+      "year": 2024,
+      "event": "Drone swarms; Cyber Polygon exercise",
+      "significance": "major"
+    },
+    {
+      "year": 2026,
+      "event": "UAP disclosure escalation",
+      "significance": "major"
+    }
+  ]
+}

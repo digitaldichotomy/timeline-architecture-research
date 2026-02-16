@@ -1,0 +1,244 @@
+{
+  "events": [
+    {
+      "id": "evt_001",
+      "date": "1893-01-01",
+      "date_precision": "year",
+      "event_name": "Baron Trump's Marvelous Underground Journey Published",
+      "description": "Ingersoll Lockwood publishes novel featuring protagonist Baron Trump, son of Wilhelm von Troomp, living in Castle Trump, guided by Don Fum",
+      "category": "literary",
+      "entities_involved": [
+        "ingersoll_lockwood"
+      ],
+      "significance": "critical",
+      "verification_status": "verified",
+      "sources": [
+        "Library of Congress"
+      ],
+      "notes": "First major parallel to Trump family"
+    },
+    {
+      "id": "evt_002",
+      "date": "1895-03-13",
+      "date_precision": "exact",
+      "event_name": "Tesla's Laboratory Fire & Temporal Mechanics Claim",
+      "description": "Tesla's laboratory destroyed by fire; Tesla claims to have seen 'past, present, and future' in a single moment",
+      "category": "technological",
+      "entities_involved": [
+        "nikola_tesla"
+      ],
+      "significance": "critical",
+      "verification_status": "reasonable",
+      "sources": [
+        "Tesla biographies",
+        "Historical records"
+      ],
+      "notes": "Suggests Tesla was experimenting with temporal mechanics"
+    },
+    {
+      "id": "evt_003",
+      "date": "1896-01-01",
+      "date_precision": "year",
+      "event_name": "1900; or, The Last President Published",
+      "description": "Ingersoll Lockwood publishes novel describing populist outsider's election, riots at Fifth Avenue Hotel, Capitol destruction, and Lafe Pence as Secretary of Agriculture",
+      "category": "literary",
+      "entities_involved": [
+        "ingersoll_lockwood"
+      ],
+      "significance": "critical",
+      "verification_status": "verified",
+      "sources": [
+        "Library of Congress"
+      ],
+      "notes": "Multiple parallels to 2016-2021 Trump presidency"
+    },
+    {
+      "id": "evt_004",
+      "date": "1943-01-07",
+      "date_precision": "exact",
+      "event_name": "Nikola Tesla Dies",
+      "description": "Nikola Tesla dies in New York; U.S. Government seizes his papers and belongings",
+      "category": "technological",
+      "entities_involved": [
+        "nikola_tesla"
+      ],
+      "significance": "critical",
+      "verification_status": "verified",
+      "sources": [
+        "Historical records"
+      ],
+      "notes": "Beginning of Tesla papers review by John G. Trump"
+    },
+    {
+      "id": "evt_005",
+      "date": "1943-06-01",
+      "date_precision": "month",
+      "event_name": "John G. Trump Reviews Tesla's Papers",
+      "description": "MIT professor John G. Trump reviews Tesla's papers for U.S. Government; concludes they are 'speculative, philosophical, and promotional'",
+      "category": "technological",
+      "entities_involved": [
+        "john_g_trump",
+        "nikola_tesla"
+      ],
+      "significance": "critical",
+      "verification_status": "verified",
+      "sources": [
+        "Declassified FBI files"
+      ],
+      "notes": "Official report is vague; 20-trunk discrepancy begins"
+    },
+    {
+      "id": "evt_006",
+      "date": "1952-01-01",
+      "date_precision": "year",
+      "event_name": "Tesla's Papers Transferred to Belgrade",
+      "description": "Tesla's belongings transferred to his nephew Sava Kosanovi\u0107; 80 trunks recorded by FBI, but only 60 arrive at Tesla Museum",
+      "category": "technological",
+      "entities_involved": [
+        "nikola_tesla"
+      ],
+      "significance": "critical",
+      "verification_status": "verified",
+      "sources": [
+        "FBI records",
+        "Tesla Museum records"
+      ],
+      "notes": "20-trunk discrepancy fuels speculation about suppressed technology"
+    },
+    {
+      "id": "evt_007",
+      "date": "1980-01-01",
+      "date_precision": "year",
+      "event_name": "Donald Trump Uses 'John Baron' Pseudonym",
+      "description": "Donald Trump uses pseudonym 'John Baron' when speaking to journalists about his wealth and success",
+      "category": "biographical",
+      "entities_involved": [
+        "donald_trump"
+      ],
+      "significance": "major",
+      "verification_status": "verified",
+      "sources": [
+        "News archives",
+        "Trump biographies"
+      ],
+      "notes": "Exact spelling matches Lockwood's 'Baron Trump' character"
+    },
+    {
+      "id": "evt_008",
+      "date": "2019-12-20",
+      "date_precision": "exact",
+      "event_name": "U.S. Space Force Established",
+      "description": "Donald Trump establishes U.S. Space Force as newest branch of Armed Forces",
+      "category": "institutional",
+      "entities_involved": [
+        "donald_trump",
+        "us_space_force"
+      ],
+      "significance": "major",
+      "verification_status": "verified",
+      "sources": [
+        "Government records"
+      ],
+      "notes": "Theoretically represents militarization of Tesla technology"
+    },
+    {
+      "id": "evt_009",
+      "date": "2019-10-18",
+      "date_precision": "exact",
+      "event_name": "Event 201 Pandemic Simulation",
+      "description": "Johns Hopkins, WEF, and Gates Foundation conduct pandemic simulation; scenario matches COVID-19 outbreak 2-3 months later",
+      "category": "institutional",
+      "entities_involved": [
+        "wef"
+      ],
+      "significance": "major",
+      "verification_status": "verified",
+      "sources": [
+        "Official records"
+      ],
+      "notes": "Demonstrates pre-planning or remarkable coincidence"
+    },
+    {
+      "id": "evt_010",
+      "date": "2020-03-01",
+      "date_precision": "month",
+      "event_name": "COVID-19 Lockdowns Begin (C-Event)",
+      "description": "Global lockdowns begin; described as 'compliance rehearsal' for digital control infrastructure",
+      "category": "environmental",
+      "entities_involved": [
+        "wef"
+      ],
+      "significance": "critical",
+      "verification_status": "verified",
+      "sources": [
+        "News archives"
+      ],
+      "notes": "Matches Event 201 simulation scenario"
+    },
+    {
+      "id": "evt_011",
+      "date": "2020-06-01",
+      "date_precision": "month",
+      "event_name": "WEF Launches 'Great Reset' Initiative",
+      "description": "Klaus Schwab launches 'Great Reset' to use pandemic as 'window of opportunity' to 'reimagine' global economy",
+      "category": "institutional",
+      "entities_involved": [
+        "wef"
+      ],
+      "significance": "critical",
+      "verification_status": "verified",
+      "sources": [
+        "WEF official publications"
+      ],
+      "notes": "Public acknowledgment of using crisis for systemic change"
+    },
+    {
+      "id": "evt_012",
+      "date": "2024-09-10",
+      "date_precision": "exact",
+      "event_name": "Cyber Polygon 2024 Exercise",
+      "description": "WEF hosts annual cybersecurity simulation in Riyadh; 309 teams from 65 countries simulate cyber-attack response",
+      "category": "institutional",
+      "entities_involved": [
+        "wef"
+      ],
+      "significance": "major",
+      "verification_status": "verified",
+      "sources": [
+        "WEF official records"
+      ],
+      "notes": "Simulates cascading digital blackout scenario"
+    },
+    {
+      "id": "evt_013",
+      "date": "2024-11-15",
+      "date_precision": "month",
+      "event_name": "Drone Swarms Begin (New Jersey)",
+      "description": "Mysterious drone swarms reported over New Jersey, starting near Picatinny Arsenal; spread to multiple states",
+      "category": "disclosure",
+      "entities_involved": [],
+      "significance": "major",
+      "verification_status": "verified",
+      "sources": [
+        "News archives",
+        "Government records"
+      ],
+      "notes": "Ongoing through February 2026; theoretically 'sky calibration' for Project Blue Beam"
+    },
+    {
+      "id": "evt_014",
+      "date": "2026-02-01",
+      "date_precision": "month",
+      "event_name": "UAP Disclosure Momentum Increases",
+      "description": "Pentagon releases classified UAP footage; Obama acknowledges aliens are 'real'; Congressional interest escalates",
+      "category": "disclosure",
+      "entities_involved": [],
+      "significance": "major",
+      "verification_status": "reasonable",
+      "sources": [
+        "News archives"
+      ],
+      "notes": "Phase 1 of Project Blue Beam: Normalize alien threat narrative"
+    }
+  ]
+}

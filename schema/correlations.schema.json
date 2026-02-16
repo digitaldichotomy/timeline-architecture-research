@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Correlation Schema",
+  "description": "Schema for mapped connections between entities",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "source_entity": {
+      "type": "string",
+      "description": "ID of source entity"
+    },
+    "target_entity": {
+      "type": "string",
+      "description": "ID of target entity"
+    },
+    "correlation_type": {
+      "type": "string",
+      "enum": [
+        "name_parallel",
+        "location_parallel",
+        "date_parallel",
+        "narrative_parallel",
+        "institutional_connection",
+        "technological_connection",
+        "temporal_connection"
+      ]
+    },
+    "strength": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "reasonable",
+        "speculative"
+      ],
+      "description": "Confidence level in correlation"
+    },
+    "probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Estimated probability of coincidence"
+    },
+    "description": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mechanism": {
+      "type": "string",
+      "enum": [
+        "hyperstition",
+        "retrocausality",
+        "long_game_architecture",
+        "unknown"
+      ],
+      "description": "Proposed mechanism for correlation"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "source_entity",
+    "target_entity",
+    "correlation_type",
+    "description"
+  ]
+}

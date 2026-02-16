@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Architecture Research Visualization</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            border: 1px solid #00d4ff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #00d4ff;
+            color: #1a1a2e;
+        }
+
+        .timeline-container {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, #00d4ff, #ff006e, #00d4ff);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: calc(50% - 40px);
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-item.left {
+            left: 0;
+        }
+
+        .timeline-item.right {
+            left: calc(50% + 40px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #00d4ff;
+            border: 4px solid #1a1a2e;
+            border-radius: 50%;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+        }
+
+        .timeline-item.left::before {
+            right: -53px;
+        }
+
+        .timeline-item.right::before {
+            left: -53px;
+        }
+
+        .timeline-item.critical::before {
+            background: #ff006e;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.8);
+        }
+
+        .timeline-item.major::before {
+            background: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+        }
+
+        .timeline-item.minor::before {
+            background: #888;
+            box-shadow: 0 0 15px rgba(136, 136, 136, 0.6);
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #00d4ff;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .timeline-item.critical .content {
+            border-left-color: #ff006e;
+            background: rgba(255, 0, 110, 0.1);
+        }
+
+        .timeline-item.major .content {
+            border-left-color: #00d4ff;
+        }
+
+        .timeline-item.minor .content {
+            border-left-color: #888;
+        }
+
+        .content:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .year {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .event-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .event-description {
+            font-size: 1rem;
+            color: #b0b0b0;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .event-category {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .event-category.literary {
+            background: rgba(0, 212, 255, 0.3);
+            color: #00d4ff;
+        }
+
+        .event-category.technological {
+            background: rgba(255, 0, 110, 0.3);
+            color: #ff006e;
+        }
+
+        .event-category.institutional {
+            background: rgba(0, 255, 150, 0.3);
+            color: #00ff96;
+        }
+
+        .event-category.environmental {
+            background: rgba(255, 200, 0, 0.3);
+            color: #ffc800;
+        }
+
+        .event-category.disclosure {
+            background: rgba(180, 100, 255, 0.3);
+            color: #b463ff;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .legend-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        .legend-dot.critical {
+            background: #ff006e;
+            color: #ff006e;
+        }
+
+        .legend-dot.major {
+            background: #00d4ff;
+            color: #00d4ff;
+        }
+
+        .legend-dot.minor {
+            background: #888;
+            color: #888;
+        }
+
+        .info-panel {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 40px;
+            border-left: 4px solid #00d4ff;
+        }
+
+        .info-panel h2 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+        }
+
+        .info-panel p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .mechanism-highlight {
+            background: rgba(0, 212, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 3px solid #00d4ff;
+        }
+
+        @media (max-width: 1024px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: calc(100% - 80px);
+                left: 80px !important;
+            }
+
+            .timeline-item.left::before {
+                right: auto;
+                left: -53px;
+            }
+
+            .timeline-item.right::before {
+                left: -53px;
+            }
+
+            .timeline-item.right {
+                left: 80px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .year {
+                font-size: 1.5rem;
+            }
+
+            .event-title {
+                font-size: 1.2rem;
+            }
+
+            .event-description {
+                font-size: 0.9rem;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .timeline-item {
+                width: calc(100% - 60px);
+                margin-bottom: 30px;
+            }
+
+            .timeline::before {
+                left: 20px;
+                width: 4px;
+            }
+
+            .timeline-item.left::before,
+            .timeline-item.right::before {
+                left: -43px;
+            }
+        }
+
+        /* Touch and hover effects */
+        .timeline-item.touch-active,
+        .timeline-item.hover-active {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Collapsible headers */
+        .collapsible {
+            user-select: none;
+        }
+
+        .collapsible:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        /* Mobile menu */
+        .mobile-menu-toggle {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #menuToggle {
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            border: 1px solid #00d4ff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .controls {
+                display: none;
+            }
+
+            .controls.mobile-open {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 20px;
+            }
+
+            .controls.mobile-open .filter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⏳ Timeline Architecture Research</h1>
+            <p class="subtitle">130+ Years of Pattern Alignment (1893-2026)</p>
+            
+            <div class="controls">
+                <button class="filter-btn active" data-filter="all">All Events</button>
+                <button class="filter-btn" data-filter="literary">Literary</button>
+                <button class="filter-btn" data-filter="technological">Technological</button>
+                <button class="filter-btn" data-filter="institutional">Institutional</button>
+                <button class="filter-btn" data-filter="disclosure">Disclosure</button>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle">
+                <button id="menuToggle">☰ Menu</button>
+            </div>
+        </header>
+
+        <div class="timeline-container">
+            <div class="timeline">
+                <!-- 1890s Events -->
+                <div class="timeline-item left critical" data-category="literary">
+                    <div class="content">
+                        <div class="year">1893</div>
+                        <div class="event-title">Baron Trump's Marvelous Underground Journey</div>
+                        <div class="event-description">
+                            Ingersoll Lockwood publishes novel featuring protagonist Baron Trump, son of Wilhelm von Troomp, living in Castle Trump, guided by Don Fum. 
+                            The book contains numerous parallels to future events involving the Trump family.
+                        </div>
+                        <span class="event-category literary">Literary</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item right critical" data-category="literary">
+                    <div class="content">
+                        <div class="year">1896</div>
+                        <div class="event-title">1900; or, The Last President</div>
+                        <div class="event-description">
+                            Lockwood publishes novel describing populist outsider's election, riots at Fifth Avenue Hotel, Capitol destruction, and Lafe Pence as Secretary of Agriculture. 
+                            Contains multiple parallels to 2016-2021 Trump presidency and January 6, 2021 events.
+                        </div>
+                        <span class="event-category literary">Literary</span>
+                    </div>
+                </div>
+
+                <!-- 1940s Events -->
+                <div class="timeline-item left critical" data-category="technological">
+                    <div class="content">
+                        <div class="year">1943</div>
+                        <div class="event-title">Tesla Dies; John G. Trump Reviews Papers</div>
+                        <div class="event-description">
+                            Nikola Tesla dies; MIT professor John G. Trump (Donald Trump's uncle) reviews Tesla's papers for U.S. Government. 
+                            Official conclusion: "speculative, philosophical, and promotional" with no "new, sound, workable principles".
+                        </div>
+                        <span class="event-category technological">Technological</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item right critical" data-category="technological">
+                    <div class="content">
+                        <div class="year">1952</div>
+                        <div class="event-title">20-Trunk Discrepancy</div>
+                        <div class="event-description">
+                            Tesla's belongings transferred to Belgrade; 80 trunks recorded by FBI, but only 60 arrive at Tesla Museum. 
+                            20 trunks unaccounted for, fueling speculation about suppressed technology.
+                        </div>
+                        <span class="event-category technological">Technological</span>
+                    </div>
+                </div>
+
+                <!-- 1980s Events -->
+                <div class="timeline-item left major" data-category="biographical">
+                    <div class="content">
+                        <div class="year">1980s</div>
+                        <div class="event-title">Donald Trump Uses "John Baron" Pseudonym</div>
+                        <div class="event-description">
+                            Donald Trump uses pseudonym "John Baron" when speaking to journalists about his wealth and success. 
+                            Exact spelling matches Lockwood's "Baron Trump" character, reinforcing the literary parallel.
+                        </div>
+                        <span class="event-category institutional">Biographical</span>
+                    </div>
+                </div>
+
+                <!-- 2010s Events -->
+                <div class="timeline-item right major" data-category="institutional">
+                    <div class="content">
+                        <div class="year">2019</div>
+                        <div class="event-title">Event 201 & Space Force Established</div>
+                        <div class="event-description">
+                            Johns Hopkins/WEF conduct pandemic simulation (Event 201) in October; 
+                            Trump establishes U.S. Space Force in December as newest military branch, potentially connecting to Tesla technology.
+                        </div>
+                        <span class="event-category institutional">Institutional</span>
+                    </div>
+                </div>
+
+                <!-- 2020s Events -->
+                <div class="timeline-item left critical" data-category="institutional">
+                    <div class="content">
+                        <div class="year">2020</div>
+                        <div class="event-title">COVID-19 Lockdowns & Great Reset</div>
+                        <div class="event-description">
+                            Global lockdowns begin; WEF launches "Great Reset" to use pandemic as "window of opportunity" to "reimagine" global economy. 
+                            Matches Event 201 simulation scenario and Consortium theory predictions.
+                        </div>
+                        <span class="event-category institutional">Institutional</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item right major" data-category="institutional">
+                    <div class="content">
+                        <div class="year">2024</div>
+                        <div class="event-title">Drone Swarms & Cyber Polygon</div>
+                        <div class="event-description">
+                            Mysterious drone swarms reported over New Jersey and spread to multiple states; WEF hosts Cyber Polygon 2024 exercise 
+                            simulating digital blackout. Theoretical "sky calibration" for Project Blue Beam.
+                        </div>
+                        <span class="event-category institutional">Institutional</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item left major" data-category="disclosure">
+                    <div class="content">
+                        <div class="year">2026</div>
+                        <div class="event-title">UAP Disclosure Escalation</div>
+                        <div class="event-description">
+                            Pentagon releases classified UAP footage; Obama acknowledges aliens are "real"; Congressional interest escalates. 
+                            Phase 1 of Project Blue Beam narrative: Normalize alien threat for global governance justification.
+                        </div>
+                        <span class="event-category disclosure">Disclosure</span>
+                    </div>
+                </div>
+
+                <!-- Additional Events -->
+                <div class="timeline-item right minor" data-category="institutional">
+                    <div class="content">
+                        <div class="year">2020</div>
+                        <div class="event-title">Ingersoll Lockwood Inc. Incorporated</div>
+                        <div class="event-description">
+                            Delaware LLC incorporated on February 19, 2020, using exact name of 19th-century author. 
+                            Located at 1717 Pennsylvania Avenue NW, near White House, with references to "45-47" and "Looking Glass".
+                        </div>
+                        <span class="event-category institutional">Institutional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot critical"></div>
+                <span>Critical Event</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot major"></div>
+                <span>Major Event</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot minor"></div>
+                <span>Minor Event</span>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h2>About the Timeline Architecture Research</h2>
+            <p>This visualization represents a comprehensive investigation into historical patterns, institutional correlations, and temporal mechanics spanning from the 1890s to present day (2026).</p>
+            
+            <div class="mechanism-highlight">
+                <h3>Core Mechanisms:</h3>
+                <p><strong>Hyperstition:</strong> Fiction that makes itself real through belief and institutional behavior.</p>
+                <p><strong>Retrocausality:</strong> The future influences the past; causality flows backward through time.</p>
+                <p><strong>Long-Game Architecture:</strong> A coordinated, century-long plan to reshape human civilization.</p>
+            </div>
+            
+            <p>The research maps connections between Ingersoll Lockwood's 1890s novels and modern geopolitical events, Nikola Tesla's papers and their role in technological development, John G. Trump's position as a bridge between Tesla's knowledge and modern institutions, and the "Consortium" (WEF, BlackRock, Vanguard) and their "Great Reset" agenda.</p>
+            
+            <p>We are at a critical juncture (2026-2027) where the "script" can be locked in (Digital Cage) or broken (Aetheric Freedom). The outcome of this bifurcation point will determine which timeline becomes dominant.</p>
+        </div>
+
+        <div class="info-panel">
+            <h2>Future Predictions (2026-2027)</h2>
+            <p>The research framework predicts several critical developments in the coming months:</p>
+            
+            <div class="mechanism-highlight">
+                <h3>Key Prediction Areas:</h3>
+                <p><strong>UAP/Alien Disclosure Escalation:</strong> Drone swarms continue and intensify; official acknowledgment shifts from "we don't know" to "we are preparing"; external threat narrative becomes mainstream.</p>
+                <p><strong>Cyber Event or Financial Shock:</strong> Major digital infrastructure failure or banking crisis justifies rollout of CBDCs and Digital ID; could be real or simulated, but response will be real.</p>
+                <p><strong>Space Force Visibility:</strong> Increased public announcements and budget allocations; visible operations or technology demonstrations; militarization of space becomes normalized.</p>
+                <p><strong>Frequency/Resonance Phenomena:</strong> Actual deployment of Tesla-based tech (anti-gravity, directed energy) or narrative around it becomes mainstream; people start talking about "frequency" and "vibration" as control mechanisms.</p>
+                <p><strong>Timeline Bifurcation Becomes Visible:</strong> Political/social divide intensifies (not disagreement, but vibrational dissonance); different groups literally vibrating at different frequencies; one group locked into "old script" (fear, compliance), other group tuned into "new script" (sovereignty, freedom).</p>
+                <p><strong>The "Last President" Moment:</strong> Either Trump is removed/neutralized (Consortium in control) or he makes a move that breaks the system (Wild Card is real); this is the decision point.</p>
+            </div>
+            
+            <p>These predictions are based on the pattern density observed over 120+ years and the theoretical frameworks developed in this research. The 2026-2027 period represents a critical window where the outcome of the competing futures may be determined.</p>
+        </div>
+
+        <div class="info-panel">
+            <h2>Leverage Points: Where the Script Can Be Broken</h2>
+            <p>The research identifies critical leverage points where intervention could shift the outcome:</p>
+            
+            <div class="mechanism-highlight">
+                <h3>Three Leverage Domains:</h3>
+                <p><strong>Narrative Leverage:</strong> The story people believe about reality. Making the Lockwood parallels widely known breaks hyperstition by making the script visible.</p>
+                <p><strong>Institutional Leverage:</strong> The organizations executing the plan. Space Force as a counter-institution could reveal Tesla-derived technology, breaking the Consortium's monopoly.</p>
+                <p><strong>Frequency Leverage:</strong> The resonance and consciousness of the population. Shifting from Beta (fear) to Alpha/Theta (coherence) frequencies makes individuals immune to control.</p>
+            </div>
+            
+            <p>According to the framework, the leverage point is not external but internal - your choice of frequency. If you shift to coherence, you become immune to Consortium control and tuned into the Wild Card timeline. If enough people make this choice, the outcome shifts.</p>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                // Show/hide timeline items based on filter
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    if (filter === 'all') {
+                        item.style.display = 'block';
+                    } else {
+                        if (item.getAttribute('data-category') === filter || 
+                            (filter === 'biographical' && item.getAttribute('data-category') === 'institutional')) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Mobile touch support for timeline items
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            item.addEventListener('touchstart', function(e) {
+                this.classList.add('touch-active');
+            });
+
+            item.addEventListener('touchend', function(e) {
+                this.classList.remove('touch-active');
+            });
+
+            // Also maintain mouseover for desktop
+            item.addEventListener('mouseenter', function(e) {
+                this.classList.add('hover-active');
+            });
+
+            item.addEventListener('mouseleave', function(e) {
+                this.classList.remove('hover-active');
+            });
+        });
+
+        // Add swipe gesture support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipeGesture();
+        });
+
+        function handleSwipeGesture() {
+            const minSwipeDistance = 50;
+            const swipeThreshold = 100;
+
+            if (Math.abs(touchEndX - touchStartX) > minSwipeDistance) {
+                if (touchEndX < touchStartX) {
+                    // Swipe left - could be used for navigation
+                    console.log('Swiped left');
+                } else {
+                    // Swipe right - could be used for navigation
+                    console.log('Swiped right');
+                }
+            }
+        }
+
+        // Add collapsible sections for mobile
+        function makeCollapsible() {
+            if (window.innerWidth <= 768) {
+                document.querySelectorAll('.info-panel').forEach(panel => {
+                    const heading = panel.querySelector('h2');
+                    if (heading && !heading.classList.contains('collapsible')) {
+                        heading.classList.add('collapsible');
+                        heading.style.cursor = 'pointer';
+                        
+                        // Add indicator icon
+                        const indicator = document.createElement('span');
+                        indicator.innerHTML = ' ▼';
+                        indicator.style.float = 'right';
+                        heading.appendChild(indicator);
+                        
+                        // Collapse content by default on mobile
+                        const contentElements = Array.from(panel.children).slice(1);
+                        contentElements.forEach(el => el.style.display = 'none');
+                        
+                        heading.addEventListener('click', () => {
+                            const isHidden = contentElements[0].style.display === 'none';
+                            
+                            contentElements.forEach(el => {
+                                el.style.display = isHidden ? 'block' : 'none';
+                            });
+                            
+                            indicator.textContent = isHidden ? ' ▲' : ' ▼';
+                        });
+                    }
+                });
+            }
+        }
+
+        // Initialize collapsible sections
+        makeCollapsible();
+
+        // Reinitialize on resize
+        window.addEventListener('resize', () => {
+            // Remove previous event listeners if they exist
+            document.querySelectorAll('.info-panel h2.collapsible').forEach(heading => {
+                heading.classList.remove('collapsible');
+                heading.style.cursor = '';
+            });
+            
+            // Reapply collapsible functionality
+            makeCollapsible();
+        });
+
+        // Mobile menu toggle functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const controls = document.querySelector('.controls');
+
+        if (menuToggle && controls) {
+            menuToggle.addEventListener('click', () => {
+                controls.classList.toggle('mobile-open');
+                menuToggle.textContent = controls.classList.contains('mobile-open') ? '✕ Close' : '☰ Menu';
+            });
+        }
+    </script>
+</body>
+</html>

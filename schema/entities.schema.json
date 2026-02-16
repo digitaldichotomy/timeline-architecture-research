@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Entity Schema",
+  "description": "Schema for key actors, organizations, and concepts",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Entity name"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "person",
+        "organization",
+        "concept",
+        "technology",
+        "event"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "description": "Primary category"
+    },
+    "description": {
+      "type": "string"
+    },
+    "dates": {
+      "type": "object",
+      "properties": {
+        "birth": {
+          "type": "string",
+          "format": "date"
+        },
+        "death": {
+          "type": "string",
+          "format": "date"
+        },
+        "active_start": {
+          "type": "string",
+          "format": "date"
+        },
+        "active_end": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "attributes": {
+      "type": "object",
+      "description": "Key attributes and properties"
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entity_id": {
+            "type": "string"
+          },
+          "relationship_type": {
+            "type": "string"
+          },
+          "strength": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "reasonable",
+              "speculative"
+            ]
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "reasonable",
+        "speculative"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "type",
+    "description"
+  ]
+}
